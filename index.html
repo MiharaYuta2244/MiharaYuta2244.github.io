@@ -1,246 +1,157 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="description" content="ミハラ ユウタ - Game Programmer Portfolio">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ミハラ ユウタのゲームプログラマー向けポートフォリオ。個人制作とチーム制作のゲーム作品を紹介します。">
   <title>Mihara Yuta | Game Programmer</title>
-  <link rel="stylesheet" href="style.css?v=2026102003">
+  <link rel="stylesheet" href="style.css?v=20261211">
+  <script src="main.js?v=20261211" defer></script>
 </head>
 <body>
-  <!-- =====================================================================
-       画面1: ポートフォリオ トップ画面 (Home View)
-       ===================================================================== -->
-  <div id="home-view" class="page-view is-active">
-    <header class="site-header">
-      <a class="logo" href="#">YUTA MIHARA</a>
-      <nav class="nav" aria-label="メインナビゲーション">
-        <a href="#about">ABOUT</a>
-        <a href="#main-work">PROJECT</a>
-        <a href="#past-works">WORKS</a>
-      </nav>
-    </header>
+  <div class="desktop">
+    <nav class="shortcuts" aria-label="デスクトップのショートカット">
+      <a class="shortcut" href="#portfolio"><i class="icon icon-computer" aria-hidden="true"></i><span>Portfolio</span></a>
+      <a class="shortcut" href="#about"><i class="icon icon-profile" aria-hidden="true"></i><span>プロフィール</span></a>
+      <a class="shortcut" href="#past-works"><i class="icon icon-folder" aria-hidden="true"></i><span>過去作品</span></a>
+      <a class="shortcut" href="https://github.com/MiharaYuta2244" target="_blank" rel="noopener noreferrer"><i class="icon icon-network" aria-hidden="true"></i><span>GitHub ↗</span></a>
+    </nav>
 
-    <main>
-      <section class="hero">
-        <div class="hero-heading">
-          <p class="eyebrow">GAME PROGRAMMER / PORTFOLIO</p>
-          <h1>YUTA<br><span>MIHARA</span></h1>
-          <p class="hero-copy">ゲームの「わかりやすさ」を<br>プログラムと画面表現から考える。</p>
+    <main class="workspace" id="portfolio">
+      <div class="window-zone">
+        <section class="window explorer" id="explorer" aria-labelledby="explorer-title">
+          <header class="titlebar">
+            <i class="icon icon-computer" aria-hidden="true"></i>
+            <h2 id="explorer-title">Portfolio Explorer</h2>
+            <button class="caption-button" type="button" data-hide="explorer" aria-label="作品一覧を最小化" title="最小化"><span class="minimize-mark" aria-hidden="true"></span></button>
+          </header>
+          <nav class="menubar" aria-label="Portfolio Explorer">
+            <a href="#portfolio">ホーム</a>
+            <a href="#main-work">就職作品</a>
+            <a href="#past-works">過去作品</a>
+            <a href="#about">プロフィール</a>
+          </nav>
+          <div class="addressbar">
+            <span>アドレス</span>
+            <span class="address-field"><i class="icon icon-folder" aria-hidden="true"></i><span>C:&#92;Portfolio&#92;Works</span></span>
+          </div>
+          <div class="explorer-pane">
+            <header class="portfolio-heading">
+              <p class="eyebrow">GAME PROGRAMMER PORTFOLIO</p>
+              <h1>Yuta Mihara<span>.</span></h1>
+              <p>ゲームの「わかりやすさ」を、プログラムと画面表現から考える。</p>
+            </header>
+            <section class="featured" id="main-work" aria-labelledby="featured-title">
+              <div class="section-bar"><i class="icon icon-game" aria-hidden="true"></i><span>就職作品</span></div>
+              <div class="featured-body">
+                <a class="feature-image" href="#work-smash-out" aria-label="SMASH OUTの詳細を開く">
+                  <img src="assets/smash-out.jpg" alt="SMASH OUTのゲーム画面" width="640" height="360">
+                </a>
+                <div class="featured-info">
+                  <h2 id="featured-title">SMASH OUT</h2>
+                  <p class="meta">DirectX 12 / 3D 見下ろしアクション</p>
+                  <p>できるだけUIに頼らず、プレイヤーがパッと見でゲーム内の状況を理解できることを意識した個人制作のゲームです。</p>
+                  <a class="bevel-button" href="#work-smash-out">作品詳細を開く <span aria-hidden="true">›</span></a>
+                </div>
+              </div>
+            </section>
+            <section class="past-works" id="past-works" aria-labelledby="past-title">
+              <div class="section-bar"><i class="icon icon-folder" aria-hidden="true"></i><h2 id="past-title">過去作品</h2><span class="section-note">2024–2026 / チーム制作</span></div>
+              <div class="works-grid">
+                <a class="work-card" href="#work-kuma-cider">
+                  <img src="assets/previews/kuma-cider.jpg" alt="" width="320" height="180" loading="lazy">
+                  <strong>おかしあつめてクマサイダー</strong>
+                  <span>縦スクロールアクション</span>
+                </a>
+                <a class="work-card" href="#work-bilypiyo-rumble">
+                  <img src="assets/previews/bilypiyo-rumble.jpg" alt="" width="320" height="180" loading="lazy">
+                  <strong>ビリピヨランブル !!</strong>
+                  <span>1v1アクション</span>
+                </a>
+                <a class="work-card" href="#work-soutai-gasa">
+                  <img src="assets/previews/soutai-gasa.jpg" alt="" width="320" height="180" loading="lazy">
+                  <strong>相対傘</strong>
+                  <span>シューティングアクション</span>
+                </a>
+                <a class="work-card" href="#work-maou">
+                  <img src="assets/previews/new-work.jpg" alt="" width="320" height="180" loading="lazy">
+                  <strong>天上の魔王</strong>
+                  <span>メトロイドヴァニア</span>
+                </a>
+              </div>
+            </section>
+          </div>
+          <footer class="statusbar"><span>5 件の作品</span><span>© Yuta Mihara</span></footer>
+        </section>
+
+        <section class="window detail" id="detail-view" aria-labelledby="detail-titlebar" hidden>
+          <header class="titlebar">
+            <i class="icon icon-game" aria-hidden="true"></i>
+            <h2 id="detail-titlebar">作品詳細</h2>
+            <button class="caption-button" type="button" data-back aria-label="作品詳細を閉じる" title="閉じる"><span aria-hidden="true">×</span></button>
+          </header>
+          <nav class="detail-toolbar" aria-label="作品ナビゲーション">
+            <button type="button" class="bevel-button" data-back>‹ 一覧へ戻る</button>
+            <span class="address-field" id="detail-path"></span>
+          </nav>
+          <div class="explorer-pane detail-pane" id="detail-content"></div>
+          <footer class="statusbar"><span>作品詳細</span><span>© Yuta Mihara</span></footer>
+        </section>
+      </div>
+
+      <aside class="window profile" id="about" aria-labelledby="profile-title">
+        <header class="titlebar">
+          <i class="icon icon-profile" aria-hidden="true"></i>
+          <h2 id="profile-title">Profile</h2>
+          <button class="caption-button" type="button" data-hide="about" aria-label="プロフィールを最小化" title="最小化"><span class="minimize-mark" aria-hidden="true"></span></button>
+        </header>
+        <div class="profile-body">
+          <div class="profile-identity">
+            <img src="assets/profile.jpg" alt="ミハラ ユウタのプロフィール写真" width="76" height="76">
+            <div>
+              <h3>ミハラ ユウタ</h3>
+              <p>Game Programmer</p>
+            </div>
+          </div>
+          <p class="profile-hobbies"><strong>趣味</strong> 音楽 / カタン（ボードゲーム）</p>
+          <fieldset class="skills">
+            <legend>Skills</legend>
+            <dl>
+              <div>
+                <dt>言語</dt>
+                <dd class="language-list">
+                  <span><img src="assets/icons/c.svg" alt="" width="19" height="19">C</span>
+                  <span><img src="assets/icons/cpp.svg" alt="" width="19" height="19">C++</span>
+                  <span><img src="assets/icons/csharp.svg" alt="" width="19" height="19">C#</span>
+                </dd>
+              </div>
+              <div><dt>開発環境</dt><dd>DirectX 12 / Unity / Unreal Engine 5</dd></div>
+              <div><dt>バージョン管理</dt><dd>Git / GitHub</dd></div>
+            </dl>
+          </fieldset>
+          <a class="bevel-button profile-link" href="https://github.com/MiharaYuta2244" target="_blank" rel="noopener noreferrer"><i class="icon icon-network" aria-hidden="true"></i> GitHub <span aria-hidden="true">↗</span></a>
         </div>
-      </section>
-
-      <section class="intro-grid" id="about">
-        <article class="profile-card panel">
-          <div class="section-label">01 プロフィール</div>
-          <div class="profile-main">
-            <div class="profile-image-wrap">
-              <img src="assets/profile.jpg" alt="ミハラ ユウタのプロフィール写真">
-            </div>
-            <div class="profile-info">
-              <h2>Profile</h2>
-              <dl>
-                <div>
-                  <dt>名前</dt>
-                  <dd>ミハラ ユウタ</dd>
-                </div>
-                <div>
-                  <dt>趣味</dt>
-                  <dd>音楽 / カタン（ボードゲーム）</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <div class="skills">
-            <h3>Skills</h3>
-            <div class="skill-row skill-row-lang">
-              <span>LANGUAGE</span>
-              <div class="lang-icons">
-                <div class="lang-item" title="C言語">
-                  <img src="assets/icons/c.svg" alt="C" width="24" height="24">
-                  <span class="lang-name">C</span>
-                </div>
-                <div class="lang-item" title="C++">
-                  <img src="assets/icons/cpp.svg" alt="C++" width="24" height="24">
-                  <span class="lang-name">C++</span>
-                </div>
-                <div class="lang-item" title="C#">
-                  <img src="assets/icons/csharp.svg" alt="C#" width="24" height="24">
-                  <span class="lang-name">C#</span>
-                </div>
-              </div>
-            </div>
-            <div class="skill-row">
-              <span>ENGINE</span>
-              <p>DirectX 12 / Unity / Unreal Engine 5</p>
-            </div>
-            <div class="skill-row">
-              <span>VERSION CONTROL</span>
-              <p>Git / GitHub</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 就職作品カード（クリックで個別紹介ページへ遷移） -->
-        <a href="#work-smash-out" class="game-card panel" id="main-work" data-work-id="smash-out" aria-label="就職作品 SMASH OUT の個別紹介ページを開く">
-          <div class="section-label">02 就職作品</div>
-          <div class="game-heading">
-            <h2>SMASH OUT</h2>
-            <p class="game-meta">3D 見下ろしアクション / DirectX 12 / 2026.04 -</p>
-          </div>
-
-          <figure class="game-image work-gif">
-            <img src="assets/smash-out.gif" alt="SMASH OUTのゲームプレイ"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="gif-placeholder" style="display:none;">SMASH OUT / GIF</div>
-          </figure>
-
-          <div class="game-description">
-            <p>
-              今までの学びの集大成として制作中の個人プロジェクトです。
-              できるだけUIに頼らず、プレイヤーがパッと見でゲーム内の状況を理解できることを意識して制作しています。
-            </p>
-          </div>
-
-          <div class="detail-link">
-            <span>個別紹介・技術詳細を見る（動画 / GitHub）</span>
-            <span aria-hidden="true">→</span>
-          </div>
-        </a>
-      </section>
-
-      <section class="past-works" id="past-works">
-        <div class="past-works-heading">
-          <div class="section-label">03 過去作品</div>
-          <h2>PAST <span>PROJECTS</span></h2>
-          <p>2024 - 2026 / 過去作品まとめ（チーム制作）</p>
-        </div>
-
-        <div class="works-grid">
-          <a href="#work-kuma-cider" class="work-card" data-work-id="kuma-cider" aria-label="おかしあつめてクマサイダー の個別紹介ページを開く">
-            <figure class="work-gif">
-              <img src="assets/kuma-cider.gif" alt="おかしあつめてクマサイダーのゲームプレイ"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-              <div class="gif-placeholder" style="display:none;">KUMA CIDER / GIF</div>
-            </figure>
-            <div class="work-content">
-              <div class="work-number">WORK 01</div>
-              <h3>おかしあつめてクマサイダー</h3>
-              <dl class="work-meta">
-                <div><dt>ENGINE</dt><dd>DirectX12</dd></div>
-                <div><dt>GENRE</dt><dd>縦スクロールアクション</dd></div>
-                <div><dt>PERIOD</dt><dd>2ヶ月 / 3人</dd></div>
-              </dl>
-              <div class="detail-link">
-                <span>個別紹介・技術詳細を見る</span>
-                <span aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
-
-          <a href="#work-bilypiyo-rumble" class="work-card" data-work-id="bilypiyo-rumble" aria-label="ビリピヨランブル !! の個別紹介ページを開く">
-            <figure class="work-gif">
-              <img src="assets/bilypiyo-rumble.gif" alt="ビリピヨランブル!!のゲームプレイ"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-              <div class="gif-placeholder" style="display:none;">BILIPIYO RUMBLE / GIF</div>
-            </figure>
-            <div class="work-content">
-              <div class="work-number">WORK 02</div>
-              <h3>ビリピヨランブル !!</h3>
-              <dl class="work-meta">
-                <div><dt>ENGINE</dt><dd>DirectX12</dd></div>
-                <div><dt>GENRE</dt><dd>1v1アクション</dd></div>
-                <div><dt>PERIOD</dt><dd>2ヶ月 / 3人</dd></div>
-              </dl>
-              <div class="detail-link">
-                <span>個別紹介・技術詳細を見る</span>
-                <span aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
-
-          <a href="#work-soutai-gasa" class="work-card" data-work-id="soutai-gasa" aria-label="相対傘 の個別紹介ページを開く">
-            <figure class="work-gif">
-              <img src="assets/soutai-gasa.gif" alt="相対傘のゲームプレイ"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-              <div class="gif-placeholder" style="display:none;">SOUTAI GASA / GIF</div>
-            </figure>
-            <div class="work-content">
-              <div class="work-number">WORK 03</div>
-              <h3>相対傘</h3>
-              <dl class="work-meta">
-                <div><dt>ENGINE</dt><dd>DirectX12</dd></div>
-                <div><dt>GENRE</dt><dd>シューティングアクション</dd></div>
-                <div><dt>PERIOD</dt><dd>2ヶ月 / 3人</dd></div>
-              </dl>
-              <div class="detail-link">
-                <span>個別紹介・技術詳細を見る</span>
-                <span aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
-
-          <a href="#work-maou" class="work-card" data-work-id="maou" aria-label="天上の魔王 の個別紹介ページを開く">
-            <figure class="work-gif">
-              <img src="assets/new-work.gif" alt="天上の魔王のゲームプレイ"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-              <div class="gif-placeholder" style="display:none;">NEW WORK / GIF</div>
-            </figure>
-            <div class="work-content">
-              <div class="work-number">WORK 04</div>
-              <h3>天上の魔王</h3>
-              <dl class="work-meta">
-                <div><dt>ENGINE</dt><dd>DirectX12</dd></div>
-                <div><dt>GENRE</dt><dd>メトロイドヴァニア</dd></div>
-                <div><dt>PERIOD</dt><dd>10日間 / 3人</dd></div>
-              </dl>
-              <div class="detail-link">
-                <span>個別紹介・技術詳細を見る</span>
-                <span aria-hidden="true">→</span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
+      </aside>
     </main>
-
-    <footer>
-      <p>© YUTA MIHARA. GAME PROGRAMMER PORTFOLIO</p>
-    </footer>
   </div>
 
-  <!-- =====================================================================
-       画面2: 作品個別紹介ページ (Detail View - 画面全体が完全に切り替わる)
-       ===================================================================== -->
-  <div id="detail-view" class="page-view" style="display: none;">
-    <header class="site-header detail-header">
-      <button type="button" class="back-link-btn" id="header-back-btn" aria-label="トップ一覧に戻る">
-        <span class="back-arrow" aria-hidden="true">←</span>
-        <span>TOPに戻る</span>
-      </button>
-
-      <nav class="breadcrumb-nav" aria-label="階層ナビゲーション">
-        <button type="button" class="breadcrumb-link" id="breadcrumb-home">TOP</button>
-        <span class="breadcrumb-sep" aria-hidden="true">/</span>
-        <span class="breadcrumb-cat" id="detail-breadcrumb-category">就職作品</span>
-        <span class="breadcrumb-sep" aria-hidden="true">/</span>
-        <span class="breadcrumb-curr" id="detail-breadcrumb-title">作品名</span>
-      </nav>
-    </header>
-
-    <main class="detail-page-main" id="detail-content">
-      <!-- main.js により選択された作品の詳細情報を画面全体に動的生成 -->
-    </main>
-
-    <footer class="detail-page-footer">
-      <p>© YUTA MIHARA. GAME PROGRAMMER PORTFOLIO</p>
-    </footer>
-  </div>
-
-  <script src="main.js?v=2026102003"></script>
+  <nav class="start-menu window" id="start-menu" aria-label="スタートメニュー" hidden>
+    <div class="start-banner" aria-hidden="true">YUTA <strong>MIHARA</strong></div>
+    <div class="start-links">
+      <a href="#portfolio"><i class="icon icon-computer" aria-hidden="true"></i>Portfolio Explorer</a>
+      <a href="#main-work"><i class="icon icon-game" aria-hidden="true"></i>就職作品</a>
+      <a href="#past-works"><i class="icon icon-folder" aria-hidden="true"></i>過去作品</a>
+      <a href="#about"><i class="icon icon-profile" aria-hidden="true"></i>プロフィール</a>
+      <a href="https://github.com/MiharaYuta2244" target="_blank" rel="noopener noreferrer"><i class="icon icon-network" aria-hidden="true"></i>GitHub ↗</a>
+    </div>
+  </nav>
+  <footer class="taskbar">
+    <button class="bevel-button start-button" type="button" id="start-button" aria-expanded="false" aria-controls="start-menu"><i class="icon icon-start" aria-hidden="true"></i>Start</button>
+    <div class="tasks" aria-label="ウィンドウの切り替え">
+      <button class="bevel-button task-button" type="button" data-task="explorer" aria-controls="explorer detail-view" aria-pressed="true"><i class="icon icon-computer" aria-hidden="true"></i><span id="explorer-task-label">Portfolio Explorer</span></button>
+      <button class="bevel-button task-button profile-task" type="button" data-task="about" aria-controls="about" aria-pressed="false"><i class="icon icon-profile" aria-hidden="true"></i><span>Profile</span></button>
+    </div>
+    <div class="tray"><i class="icon icon-clock" aria-hidden="true"></i><time id="desktop-clock"></time></div>
+  </footer>
 </body>
 </html>

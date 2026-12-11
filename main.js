@@ -15,7 +15,6 @@ const worksData = {
   "smash-out": {
     id: "smash-out",
     category: "就職作品",
-    categoryLabel: "02 就職作品 / MAIN PROJECT",
     title: "SMASH OUT",
     engine: "DirectX 12",
     genre: "3D 見下ろしアクション",
@@ -39,7 +38,6 @@ const worksData = {
   "kuma-cider": {
     id: "kuma-cider",
     category: "過去作品",
-    categoryLabel: "03 過去作品 / WORK 01",
     title: "おかしあつめてクマサイダー",
     engine: "DirectX 12",
     genre: "縦スクロールアクション",
@@ -56,7 +54,6 @@ const worksData = {
   "bilypiyo-rumble": {
     id: "bilypiyo-rumble",
     category: "過去作品",
-    categoryLabel: "03 過去作品 / WORK 02",
     title: "ビリピヨランブル !!",
     engine: "DirectX 12",
     genre: "1v1アクション",
@@ -73,7 +70,6 @@ const worksData = {
   "soutai-gasa": {
     id: "soutai-gasa",
     category: "過去作品",
-    categoryLabel: "03 過去作品 / WORK 03",
     title: "相対傘",
     engine: "DirectX 12",
     genre: "シューティングアクション",
@@ -90,7 +86,6 @@ const worksData = {
   "maou": {
     id: "maou",
     category: "過去作品",
-    categoryLabel: "03 過去作品 / WORK 04",
     title: "天上の魔王",
     engine: "DirectX 12",
     genre: "メトロイドヴァニア",
@@ -108,80 +103,6 @@ const worksData = {
 // 作品の表示順序（前後ナビゲーション用）
 const workOrder = ["smash-out", "kuma-cider", "bilypiyo-rumble", "soutai-gasa", "maou"];
 
-// =============================================================================
-// フルスクリーン画面切り替え制御ロジック
-// =============================================================================
-let savedScrollY = 0;
-
-// トップ画面を表示する関数
-function showHomeView(updateHistory = true) {
-  const homeView = document.getElementById("home-view");
-  const detailView = document.getElementById("detail-view");
-  const detailContent = document.getElementById("detail-content");
-
-  if (!homeView || !detailView) return;
-
-  if (detailContent) {
-    detailContent.innerHTML = ""; // 動画等の停止
-  }
-
-  detailView.style.display = "none";
-  detailView.classList.remove("is-active");
-
-  homeView.style.display = "block";
-  homeView.classList.add("is-active");
-
-  // スクロール位置を復元
-  window.scrollTo({ top: savedScrollY, behavior: "instant" });
-
-  if (updateHistory) {
-    if (window.location.hash.startsWith("#work-")) {
-      history.pushState(null, "", window.location.pathname + window.location.search);
-    }
-  }
-}
-
-// 個別紹介画面を表示する関数（画面全体を切り替え）
-function showDetailView(workId, updateHistory = true) {
-  const data = worksData[workId];
-  if (!data) return;
-
-  const homeView = document.getElementById("home-view");
-  const detailView = document.getElementById("detail-view");
-  const detailContent = document.getElementById("detail-content");
-  const breadcrumbCat = document.getElementById("detail-breadcrumb-category");
-  const breadcrumbTitle = document.getElementById("detail-breadcrumb-title");
-
-  if (!homeView || !detailView || !detailContent) return;
-
-  // トップ画面のスクロール位置を記憶（トップ画面が表示されていた場合のみ）
-  if (homeView.style.display !== "none") {
-    savedScrollY = window.scrollY || window.pageYOffset;
-  }
-
-  // パンくずリスト更新
-  if (breadcrumbCat) breadcrumbCat.textContent = data.category;
-  if (breadcrumbTitle) breadcrumbTitle.textContent = data.title;
-
-  // 詳細コンテンツのHTMLを生成
-  detailContent.innerHTML = renderWorkDetail(data);
-
-  // 画面全体をトップ画面から個別画面へ切り替え
-  homeView.style.display = "none";
-  homeView.classList.remove("is-active");
-
-  detailView.style.display = "block";
-  detailView.classList.add("is-active");
-
-  // 画面最上部へスクロール
-  window.scrollTo({ top: 0, behavior: "instant" });
-
-  // URLハッシュを更新
-  if (updateHistory && window.location.hash !== `#work-${workId}`) {
-    history.pushState(null, "", `#work-${workId}`);
-  }
-}
-
 // 詳細ビューのHTML生成
 function renderWorkDetail(data) {
   // 動画セクションのレンダリング
@@ -190,7 +111,7 @@ function renderWorkDetail(data) {
     mediaHtml = `
       <div class="detail-media-wrap">
         <div class="detail-video-container">
-          <iframe src="${escapeHtml(data.videoEmbedUrl)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+          <iframe title="${escapeHtml(data.title)}の紹介動画" src="${escapeHtml(data.videoEmbedUrl)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
         </div>
         ${data.videoExternalLink ? `
           <div class="video-sub-action">
@@ -232,7 +153,7 @@ function renderWorkDetail(data) {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
-            <span>リポジトリを見る (GitHub)</span>
+            <span>GitHub を開く</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </dd>
@@ -267,7 +188,7 @@ function renderWorkDetail(data) {
           </a>
         ` : `<div class="pagination-empty"></div>`}
 
-        <button type="button" class="pagination-center-btn back-to-home-trigger">
+        <button type="button" class="pagination-center-btn" data-back>
           <span>一覧へ</span>
         </button>
 
@@ -286,9 +207,8 @@ function renderWorkDetail(data) {
   if (data.comment && data.comment.trim() !== "") {
     commentHtml = `
       <section class="detail-comment-section">
-        <div class="detail-section-title">
-          <span>03</span> 紹介コメント
-        </div>
+        <h2 class="detail-section-title">
+          紹介コメント</h2>
         <div class="detail-comment-card">
           ${formatComment(data.comment)}
         </div>
@@ -297,9 +217,8 @@ function renderWorkDetail(data) {
   } else {
     commentHtml = `
       <section class="detail-comment-section">
-        <div class="detail-section-title">
-          <span>03</span> 紹介コメント
-        </div>
+        <h2 class="detail-section-title">
+          紹介コメント</h2>
         <div class="detail-comment-card">
           <p class="comment-p" style="color: var(--muted);">紹介コメント準備中（main.js の comment に文章を設定できます）</p>
         </div>
@@ -309,7 +228,7 @@ function renderWorkDetail(data) {
 
   return `
     <div class="detail-hero">
-      <div class="detail-kicker">${escapeHtml(data.categoryLabel)}</div>
+      <div class="detail-kicker">${escapeHtml(data.category)}</div>
       <h1 class="detail-title">${escapeHtml(data.title)}</h1>
       <p class="detail-summary">${escapeHtml(data.summary)}</p>
     </div>
@@ -317,17 +236,15 @@ function renderWorkDetail(data) {
     <div class="detail-main-grid">
       <!-- メディア（動画 / プレビュー） -->
       <section class="detail-media-section">
-        <div class="detail-section-title">
-          <span>01</span> 紹介動画 / プレイ映像
-        </div>
+        <h2 class="detail-section-title">
+          紹介動画 / プレイ映像</h2>
         ${mediaHtml}
       </section>
 
       <!-- スペック・基本情報 -->
       <section class="detail-specs-section">
-        <div class="detail-section-title">
-          <span>02</span> 作品概要 / SPEC
-        </div>
+        <h2 class="detail-section-title">
+          作品概要 / SPEC</h2>
         <dl class="detail-specs-list">
           <div class="spec-item">
             <dt>ゲーム名</dt>
@@ -360,13 +277,6 @@ function renderWorkDetail(data) {
     <!-- 前後の作品ナビゲーション -->
     ${paginationHtml}
 
-    <!-- ボトムアクション -->
-    <div class="detail-footer-actions">
-      <button type="button" class="back-to-home-btn back-to-home-trigger">
-        <span aria-hidden="true">←</span>
-        <span>ポートフォリオ一覧に戻る</span>
-      </button>
-    </div>
   `;
 }
 
@@ -401,79 +311,215 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-// ルーティング（URLハッシュの確認と画面切り替え）
-function handleRoute() {
-  const hash = window.location.hash;
-  if (hash && hash.startsWith("#work-")) {
-    const workId = hash.replace("#work-", "");
-    if (worksData[workId]) {
-      showDetailView(workId, false);
-      return;
-    }
+const explorer = document.getElementById("explorer");
+const detail = document.getElementById("detail-view");
+const profile = document.getElementById("about");
+const detailContent = document.getElementById("detail-content");
+const detailTitlebar = document.getElementById("detail-titlebar");
+const detailPath = document.getElementById("detail-path");
+const explorerTaskLabel = document.getElementById("explorer-task-label");
+const startButton = document.getElementById("start-button");
+const startMenu = document.getElementById("start-menu");
+const explorerTask = document.querySelector('[data-task="explorer"]');
+const profileTask = document.querySelector('[data-task="about"]');
+
+let currentWork = null;
+let listHash = "";
+let listScroll = 0;
+let listLink = null;
+
+function activeExplorerWindow() {
+  return currentWork ? detail : explorer;
+}
+
+function activateWindow(name) {
+  explorerTask.setAttribute("aria-pressed", name === "explorer" && !activeExplorerWindow().hidden);
+  profileTask.setAttribute("aria-pressed", name === "about" && !profile.hidden);
+  profile.classList.toggle("is-current", name === "about" && !profile.hidden);
+  activeExplorerWindow().classList.toggle("is-inactive", name === "about");
+}
+
+function focusPanel(panel, target = panel.querySelector(".titlebar h2")) {
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+
+function showList() {
+  if (currentWork) {
+    detail.hidden = true;
+    detailContent.replaceChildren();
+    currentWork = null;
+    explorerTaskLabel.textContent = "Portfolio Explorer";
   }
-  // ハッシュが空、または作品以外（#aboutなど）で現在詳細画面が開いている場合はトップに戻す
-  const detailView = document.getElementById("detail-view");
-  if (detailView && detailView.style.display === "block") {
-    showHomeView(false);
+  explorer.hidden = false;
+}
+
+function showWork(work, moveFocus, source) {
+  if (!currentWork) {
+    listScroll = window.scrollY;
+    listLink = source && explorer.contains(source) ? source : null;
+  }
+  explorer.hidden = true;
+  detail.hidden = false;
+
+  if (currentWork !== work.id) {
+    currentWork = work.id;
+    detailTitlebar.textContent = work.title;
+    detailPath.textContent = "C:\\Portfolio\\Works\\" + work.title;
+    explorerTaskLabel.textContent = work.title;
+    detailContent.innerHTML = renderWorkDetail(work);
+  }
+
+  activateWindow("explorer");
+  if (moveFocus) {
+    focusPanel(detail, detailContent.querySelector("h1"));
+    detail.scrollIntoView({ block: "start" });
   }
 }
 
-// 初期化関数
-function init() {
-  // イベントデリゲーションで確実にクリックを捕捉
-  document.addEventListener("click", (e) => {
-    // 1. 作品カードをクリックした場合
-    const card = e.target.closest("[data-work-id]");
-    if (card) {
-      e.preventDefault();
-      const workId = card.getAttribute("data-work-id");
-      if (workId && worksData[workId]) {
-        showDetailView(workId, true);
-        return;
-      }
+function syncRoute({ moveFocus = false, source = null, restoreList = false } = {}) {
+  const hash = location.hash;
+  const workId = hash.startsWith("#work-") ? hash.slice(6) : "";
+  if (Object.hasOwn(worksData, workId)) {
+    showWork(worksData[workId], moveFocus, source);
+    return;
+  }
+
+  const returnToList = currentWork && (restoreList || (!source && hash === listHash));
+  if (returnToList && listLink?.isConnected) {
+    showList();
+    activateWindow("explorer");
+    listLink.focus({ preventScroll: true });
+    window.scrollTo(0, listScroll);
+    return;
+  }
+
+  if (hash === "#about") {
+    listHash = hash;
+    showList();
+    profile.hidden = false;
+    activateWindow("about");
+    if (moveFocus) {
+      focusPanel(profile);
+      profile.scrollIntoView({ block: "nearest" });
     }
+    return;
+  }
 
-    // 2. 前後ナビゲーションリンクをクリックした場合
-    const navBtn = e.target.closest("[data-nav-work-id]");
-    if (navBtn) {
-      e.preventDefault();
-      const nextId = navBtn.getAttribute("data-nav-work-id");
-      if (nextId && worksData[nextId]) {
-        showDetailView(nextId, true);
-        return;
-      }
-    }
+  listHash = hash;
+  if (!moveFocus && !currentWork && !hash) return;
 
-    // 3. TOPに戻るボタン・パンくずのTOPをクリックした場合
-    const backBtn = e.target.closest("#header-back-btn, #breadcrumb-home, #footer-back-btn, .back-to-home-trigger");
-    if (backBtn) {
-      e.preventDefault();
-      showHomeView(true);
-      return;
-    }
-  });
+  showList();
+  activateWindow("explorer");
+  if (!moveFocus) return;
 
-  // キーボード操作対応（ESCキーで一覧へ戻る）
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      const detailView = document.getElementById("detail-view");
-      if (detailView && detailView.style.display === "block") {
-        showHomeView(true);
-      }
-    }
-  });
-
-  // URLハッシュの変更（戻る・進むボタン）を監視
-  window.addEventListener("hashchange", handleRoute);
-  window.addEventListener("popstate", handleRoute);
-
-  // 初回読み込み時のハッシュチェック（直接リンク対応）
-  handleRoute();
+  const destination = ["#main-work", "#past-works"].includes(hash)
+    ? document.getElementById(hash.slice(1))
+    : explorer;
+  focusPanel(explorer, destination.querySelector("h2"));
+  destination.scrollIntoView({ block: "nearest" });
 }
 
-// DOM読み込み完了時に確実に実行
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", init);
-} else {
-  init();
+function navigate(hash, source = null, restoreList = false) {
+  if (location.hash !== hash) {
+    history.pushState(null, "", hash || location.pathname + location.search);
+  }
+  syncRoute({ moveFocus: true, source, restoreList });
 }
+
+function closeWork() {
+  navigate(listHash, null, true);
+}
+
+function toggleTask(name) {
+  const button = name === "about" ? profileTask : explorerTask;
+  const panel = name === "about" ? profile : activeExplorerWindow();
+  if (button.getAttribute("aria-pressed") === "true" && !panel.hidden) {
+    minimize(name);
+    return;
+  }
+  panel.hidden = false;
+  activateWindow(name);
+  focusPanel(panel);
+  panel.scrollIntoView({ block: "nearest" });
+}
+
+function minimize(name) {
+  const panel = name === "about" ? profile : activeExplorerWindow();
+  panel.hidden = true;
+  const next = name === "about" ? "explorer" : "about";
+  activateWindow(next);
+  (name === "about" ? profileTask : explorerTask).focus();
+}
+
+function setStartMenu(open, restoreFocus = false) {
+  startMenu.hidden = !open;
+  startButton.setAttribute("aria-expanded", open);
+  if (open) startMenu.querySelector("a").focus();
+  if (restoreFocus) startButton.focus();
+}
+
+document.addEventListener("click", (event) => {
+  const control = event.target.closest("a, button");
+  if (control === startButton) {
+    setStartMenu(startMenu.hidden, !startMenu.hidden);
+    return;
+  }
+
+  if (!startMenu.hidden && (!startMenu.contains(event.target) || control?.matches("a"))) {
+    setStartMenu(false);
+    if (control?.target === "_blank" && startMenu.contains(control)) startButton.focus();
+  }
+
+  if (control?.matches('a[href^="#"]') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    navigate(control.hash, control);
+  } else if (control?.matches("[data-back]")) {
+    closeWork();
+  } else if (control?.dataset.task) {
+    toggleTask(control.dataset.task);
+  } else if (control?.dataset.hide) {
+    minimize(control.dataset.hide);
+  } else if (profile.contains(event.target)) {
+    activateWindow("about");
+  } else if (activeExplorerWindow().contains(event.target)) {
+    activateWindow("explorer");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    if (!startMenu.hidden) setStartMenu(false, true);
+    else if (currentWork && !detail.hidden) closeWork();
+    return;
+  }
+
+  if (!startMenu.contains(event.target) || !["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+  const links = Array.from(startMenu.querySelectorAll("a"));
+  const index = links.indexOf(document.activeElement);
+  let next = (index + (event.key === "ArrowUp" ? -1 : 1) + links.length) % links.length;
+  if (event.key === "Home") next = 0;
+  if (event.key === "End") next = links.length - 1;
+  event.preventDefault();
+  links[next].focus();
+});
+
+startMenu.addEventListener("focusout", (event) => {
+  if (event.relatedTarget && !startMenu.contains(event.relatedTarget) && event.relatedTarget !== startButton) {
+    setStartMenu(false);
+  }
+});
+
+const clock = document.getElementById("desktop-clock");
+const clockFormat = new Intl.DateTimeFormat("ja-JP", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+function updateClock() {
+  const now = new Date();
+  clock.textContent = clockFormat.format(now);
+  clock.dateTime = now.toISOString();
+  clock.title = now.toLocaleDateString("ja-JP", { dateStyle: "full" });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+window.addEventListener("hashchange", () => syncRoute({ moveFocus: true }));
+syncRoute({ moveFocus: Boolean(location.hash) });
