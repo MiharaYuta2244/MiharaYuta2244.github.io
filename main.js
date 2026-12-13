@@ -26,8 +26,8 @@ const worksData = {
     // ・Google Driveの場合: "https://drive.google.com/file/d/ファイルID/preview"
     // ・YouTubeの場合: "https://www.youtube.com/embed/動画ID"
     // ・空文字 "" の場合はGIFサムネイルとプレースホルダーを表示します
-    videoEmbedUrl: "https://drive.google.com/file/d/1TRg5Mmn1-qLozVUtm7GKvtCjcaQB4FO8/preview",
-    videoExternalLink: "https://drive.google.com/file/d/1TRg5Mmn1-qLozVUtm7GKvtCjcaQB4FO8/view?usp=sharing",
+    videoEmbedUrl: "https://drive.google.com/file/d/1V5Mrzas5R3wXm779f8hld96VjvbrfauS/preview",
+    videoExternalLink: "https://drive.google.com/file/d/1V5Mrzas5R3wXm779f8hld96VjvbrfauS/view?usp=sharing",
     thumbnail: "assets/smash-out.gif",
     fallbackThumbnail: "assets/smash-out.jpg",
     summary: "今までの学びの集大成として制作中の個人プロジェクトです。できるだけUIに頼らず、プレイヤーがパッと見でゲーム内の状況を理解できることを意識して制作しています。",
